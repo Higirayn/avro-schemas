@@ -1,0 +1,23 @@
+{
+  "type": "record",
+  "name": "UserCreatedEvent",
+  "namespace": "com.example.common.events",
+  "fields": [
+    {
+      "name": "userId",
+      "type": "string"
+    },
+    {
+      "name": "userName",
+      "type": "string"
+    },
+    {
+      "name": "email",
+      "type": "string"
+    },
+    {
+      "name": "timestamp",
+      "type": "long"
+    }
+  ]
+}

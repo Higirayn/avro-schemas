@@ -1,0 +1,23 @@
+{
+  "type": "record",
+  "name": "OrderStatusUpdatedEvent",
+  "namespace": "com.example.common.events",
+  "fields": [
+    {
+      "name": "orderId",
+      "type": "string"
+    },
+    {
+      "name": "status",
+      "type": {
+        "type": "enum",
+        "name": "OrderStatus",
+        "symbols": ["PENDING", "PROCESSING", "COMPLETED", "CANCELLED"]
+      }
+    },
+    {
+      "name": "timestamp",
+      "type": "long"
+    }
+  ]
+}

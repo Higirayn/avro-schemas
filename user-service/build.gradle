@@ -1,0 +1,31 @@
+plugins {
+	id 'org.springframework.boot'
+}
+
+description = 'User Service - управление пользователями'
+
+dependencies {
+	implementation project(':common')
+	
+	// Spring Boot
+	implementation 'org.springframework.boot:spring-boot-starter-web'
+	implementation 'org.springframework.boot:spring-boot-starter-validation'
+	
+	// Kafka
+	implementation 'org.springframework.kafka:spring-kafka'
+	implementation 'io.confluent:kafka-avro-serializer'
+	
+	// Lombok
+	compileOnly 'org.projectlombok:lombok'
+	annotationProcessor 'org.projectlombok:lombok'
+	
+	// Test
+	testImplementation 'org.springframework.boot:spring-boot-starter-test'
+	testImplementation 'org.springframework.kafka:spring-kafka-test'
+}
+
+// Убедимся, что common модуль скомпилирован перед этим модулем
+tasks.named('compileJava') {
+	dependsOn(':common:generateAvroJava')
+	dependsOn(':common:compileJava')
+}

@@ -1,0 +1,15 @@
+plugins {
+	id 'com.github.davidmc24.gradle.plugin.avro' version '1.9.1'
+}
+
+description = 'Common module with Avro schemas'
+
+dependencies {
+	// Avro
+	implementation 'org.apache.avro:avro'
+	implementation 'io.confluent:kafka-avro-serializer'
+}
+// Генерация Avro классов перед компиляцией
+tasks.named('compileJava') {
+	dependsOn('generateAvroJava')
+}
